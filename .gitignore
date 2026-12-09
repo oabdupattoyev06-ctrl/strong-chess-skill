@@ -1,0 +1,18 @@
+# engine binaries and tablebases are downloaded, never committed
+stockfish
+stockfish.exe
+*.nnue
+syzygy/
+*.bin
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# local scratch
+*.log
+*.pgn
+bench.json
+match.json
