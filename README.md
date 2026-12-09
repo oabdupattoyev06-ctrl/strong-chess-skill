@@ -26,19 +26,47 @@ pick the move.
 This skill gives Claude one job: **read the position correctly, ask the engine, click the
 right squares.** The chess itself is Stockfish's.
 
-```
-You:    play the next move, I'm black at the bottom
-Claude: [reads the notation panel, runs the engine]
+<div align="center">
+  <img src="assets/demo.gif" alt="The skill playing the Open Berlin on a Lichess analysis board" width="720">
+</div>
 
-        move_san: Nxe4
-        eval_for_side_to_move: +1.42
-        win_draw_loss_pct: [71, 28, 1]
-        expected_line: 12... Nxe4 13. Nxe4 Qxd4 14. Qxd4 Bxd4
-        click_from: (612, 540)   click_to: (470, 398)
-        note: capture
+Eight plies of the Ruy López, Open Berlin — played on a Lichess analysis board. Each move is
+read back off the board, chosen by the engine, and clicked. Castling included: the skill
+clicks the king, then g1.
 
-        [clicks e4, then takes a screenshot to confirm the notation updated]
+Here is the real, unedited output for move 4 — the castle in the clip:
+
 ```
+$ python scripts/engine.py --moves "1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6" --full \
+      --box 495 52 1037 595 --bottom white
+
+8  r . b q k b . r
+7  p p p p . p p p
+6  . . n . . n . .
+5  . B . . p . . .
+4  . . . . P . . .
+3  . . . . . N . .
+2  P P P P . P P P
+1  R N B Q K . . R
+   a b c d e f g h
+fen: r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4
+to_move: white
+legal_moves: 32
+strength: full
+engine_settings: 7 threads, 1024 MB hash
+move_san: O-O
+note: castling: click the king, then its destination square
+eval_for_side_to_move: +0.20
+win_draw_loss_pct: [4, 95, 1]
+expected_line: 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1 Nxe5 8. Rxe5 O-O
+searched: {'depth': 23, 'seldepth': 37, 'nodes': 2799601, 'nps': 1393529, 'time': 2.009}
+click_from: (800, 561)
+click_to: (935, 561)
+fen_after: r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4
+```
+
+Note `expected_line`: the engine predicted `4. O-O Nxe4`, and that is exactly what the clip
+goes on to play.
 
 ---
 
